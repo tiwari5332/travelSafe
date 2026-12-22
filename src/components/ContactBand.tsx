@@ -1,6 +1,7 @@
+import type { OpenEnquiry } from '../lib/enquiry';
 import WhatsAppLink from './WhatsAppLink';
 
-export default function ContactBand({ onEnquire }: { onEnquire: () => void }) {
+export default function ContactBand({ onEnquire }: { onEnquire: OpenEnquiry }) {
   return (
     <section id="contact" className="on-dark bg-sindoor py-16 text-white lg:py-20">
       <div className="wrap flex flex-wrap items-end justify-between gap-8">

@@ -1,15 +1,17 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import type { OpenEnquiry } from '../lib/enquiry';
 import Brand from './Brand';
 
 const LINKS = [
   { href: '#haridwar', label: 'Haridwar 2027' },
   { href: '#destinations', label: 'Kumbh tours' },
   { href: '#services', label: 'Services' },
+  { href: '#guide', label: 'Pilgrim guide' },
   { href: '#gallery', label: 'Gallery' },
 ];
 
-export default function Navbar({ onEnquire }: { onEnquire: () => void }) {
+export default function Navbar({ onEnquire }: { onEnquire: OpenEnquiry }) {
   const [open, setOpen] = useState(false);
 
   return (

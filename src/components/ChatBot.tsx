@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Bot, X } from 'lucide-react';
 import { CITIES } from '../data/kumbh';
+import type { OpenEnquiry } from '../lib/enquiry';
 import WhatsAppLink from './WhatsAppLink';
 
 const TOPICS = [
@@ -23,7 +24,7 @@ interface Message {
 
 const GREETING: Message = { from: 'bot', text: 'Namaste! Which Kumbh would you like to know about?' };
 
-export default function ChatBot({ onEnquire }: { onEnquire: (destination: string) => void }) {
+export default function ChatBot({ onEnquire }: { onEnquire: OpenEnquiry }) {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([GREETING]);
   const [destination, setDestination] = useState('');
@@ -45,20 +46,20 @@ export default function ChatBot({ onEnquire }: { onEnquire: (destination: string
   };
 
   return (
-    <div className="fixed right-4 bottom-4 z-40 flex flex-col items-end gap-3">
+    <div className="fixed right-4 bottom-22 z-40 md:bottom-6 flex flex-col items-end gap-3">
       {open && (
         <section
           id="chat-panel"
           aria-label="Chat with Gyan Kumbh"
           onKeyDown={(e) => e.key === 'Escape' && close()}
-          className="flex max-h-[min(34rem,calc(100dvh-7rem))] w-[min(22rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-lg bg-white shadow-[0_12px_40px_#2a0f0a59]"
+          className="flex max-h-[min(34rem,calc(100dvh-11rem))] w-[min(22rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl bg-white shadow-[0_12px_40px_#2a0f0a59]"
         >
           <h2 className="bg-river px-4 py-3 text-xl text-white">Ask Gyan Kumbh</h2>
           <div ref={logRef} role="log" className="flex min-h-24 flex-1 flex-col gap-3 overflow-y-auto p-4 text-base">
             {messages.map((message, i) => (
               <p
                 key={i}
-                className={`max-w-[85%] rounded-lg px-3 py-2 ${
+                className={`max-w-[85%] rounded-2xl px-3 py-2 ${
                   message.from === 'bot' ? 'self-start bg-river/10' : 'self-end bg-river text-white'
                 }`}
               >
@@ -84,7 +85,7 @@ export default function ChatBot({ onEnquire }: { onEnquire: (destination: string
                 type="button"
                 onClick={() => {
                   setOpen(false);
-                  onEnquire(destination);
+                  onEnquire({ destination });
                 }}
                 className="btn flex-1 bg-sindoor px-3 whitespace-nowrap text-white hover:bg-sindoor-deep"
               >

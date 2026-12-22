@@ -1,6 +1,7 @@
 const EMAIL = (import.meta.env.VITE_ENQUIRY_EMAIL ?? '').trim();
 const WHATSAPP = (import.meta.env.VITE_WHATSAPP_NUMBER || '919169540599').replace(/\D/g, '');
 
+export const whatsAppDisplay = WHATSAPP.replace(/^91(\d{5})(\d{5})$/, '+91 $1 $2');
 export const hasEmail = EMAIL !== '';
 export const hasWhatsApp = WHATSAPP !== '';
 
@@ -13,6 +14,9 @@ export interface Enquiry {
   travellers: string;
   message: string;
 }
+
+/** Opens the enquiry form, with any fields the visitor has already chosen. */
+export type OpenEnquiry = (preset?: Partial<Enquiry>) => void;
 
 export type EnquiryErrors = Partial<Record<keyof Enquiry, string>>;
 

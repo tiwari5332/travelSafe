@@ -1,57 +1,71 @@
 import emblem from '../assets/kumbh-haridwar-emblem.webp';
 import banner from '../assets/haridwar-banner.webp';
-import { HARIDWAR_BATHING_DAYS } from '../data/kumbh';
+import { HARIDWAR_BATHING_DAYS, nextBathingDay } from '../data/kumbh';
+import { todayLocal } from '../lib/dates';
+import type { OpenEnquiry } from '../lib/enquiry';
 
-export default function HaridwarHighlight({ onEnquire }: { onEnquire: (destination: string) => void }) {
+export default function HaridwarHighlight({ onEnquire }: { onEnquire: OpenEnquiry }) {
+  const today = todayLocal();
+  const next = nextBathingDay(today);
+
   return (
-    <section id="haridwar" className="wrap grid items-center gap-10 py-16 lg:grid-cols-2 lg:gap-16 lg:py-24">
-      <img
-        src={emblem}
-        width={1100}
-        height={1100}
-        loading="lazy"
-        alt="Kumbh Haridwar 2027 emblem: the Ganga at sunrise, a pilgrim offering water and a statue of Shiva"
-        className="mx-auto w-full max-w-xl"
-      />
-      <div>
-        <h2 className="text-[clamp(2.25rem,4.5vw,3.5rem)]">Haridwar Kumbh 2027, from 14 January</h2>
+    <section id="haridwar" className="wrap py-16 lg:py-24">
+      <div className="grid items-center gap-8 md:grid-cols-[1fr_1.3fr] lg:gap-16">
         <img
-          src={banner}
-          width={720}
-          height={240}
+          src={emblem}
+          width={1100}
+          height={1100}
           loading="lazy"
-          alt="Har Ki Pauri in Haridwar at dusk, with the words Kumbh 2027 Haridwar in Hindi"
-          className="mt-6 w-full"
+          alt="Kumbh Haridwar 2027 emblem: the Ganga at sunrise, a pilgrim offering water and a statue of Shiva"
+          className="mx-auto w-full max-w-md"
         />
-        <h3 className="mt-7 text-2xl">Bathing days</h3>
-        <ul className="mt-3 grid gap-x-8 sm:grid-cols-2">
-          {HARIDWAR_BATHING_DAYS.map((day) => (
-            <li key={day.date} className="flex items-baseline gap-3 border-b border-ink/15 py-2">
-              <time dateTime={day.date} className="w-16 shrink-0 font-semibold text-sindoor">
-                {day.label}
-              </time>
-              <span>
-                {day.name}
-                {day.amrit && (
-                  <span className="ml-2 inline-block rounded bg-marigold px-2 text-sm font-semibold">
-                    Amrit Snan
+        <div>
+          <h2 className="text-[clamp(2.25rem,4.5vw,3.75rem)]">Haridwar Kumbh 2027: pick your bathing day</h2>
+          <p className="mt-4 max-w-xl text-xl">
+            Amrit Snan days are the main baths and the most crowded. For a calmer dip, choose one of the other days.
+          </p>
+          <img
+            src={banner}
+            width={720}
+            height={240}
+            loading="lazy"
+            alt="Har Ki Pauri in Haridwar at dusk, with the words Kumbh 2027 Haridwar in Hindi"
+            className="mt-6 w-full rounded-3xl"
+          />
+        </div>
+      </div>
+      <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+        {HARIDWAR_BATHING_DAYS.map((day) => {
+          const past = day.date < today;
+          return (
+            <li key={day.date}>
+              <button
+                type="button"
+                disabled={past}
+                onClick={() => onEnquire({ destination: 'Haridwar', travelDate: day.date })}
+                className={`flex h-full w-full flex-col items-start rounded-3xl p-4 text-left transition-colors sm:p-5 ${
+                  day.amrit ? 'bg-marigold' : 'bg-river/8'
+                } ${past ? 'cursor-default opacity-50' : 'hover:bg-sindoor hover:text-white'}`}
+              >
+                <time dateTime={day.date} className="font-display text-3xl sm:text-4xl">
+                  {day.label}
+                </time>
+                <span className="mt-2 leading-snug">{day.name}</span>
+                {(day.amrit || past || day === next) && (
+                  <span className="mt-1 font-semibold">
+                    {[day.amrit && 'Amrit Snan', past && 'Over', day === next && 'Next bathing day']
+                      .filter(Boolean)
+                      .join(', ')}
                   </span>
                 )}
-              </span>
+              </button>
             </li>
-          ))}
-        </ul>
-        <p className="mt-4 text-base text-ink/75">
-          Dates are provisional and can change. We confirm them with you before you book.
-        </p>
-        <button
-          type="button"
-          onClick={() => onEnquire('Haridwar')}
-          className="btn mt-6 bg-sindoor text-white hover:bg-sindoor-deep"
-        >
-          Plan my Haridwar trip
-        </button>
-      </div>
+          );
+        })}
+        <li className="self-center p-4 text-base text-ink/75 sm:p-5">
+          Tap a date to ask about it. Dates are provisional, and we confirm them before you book.
+        </li>
+      </ul>
     </section>
   );
 }

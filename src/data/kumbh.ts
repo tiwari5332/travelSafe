@@ -4,6 +4,9 @@ export interface KumbhCity {
   event: string;
   when: string;
   detail: string;
+  train: string;
+  air: string;
+  places: string[];
 }
 
 // Dates checked on 22 December 2026. Recheck against each mela administration before editing.
@@ -14,6 +17,9 @@ export const CITIES: KumbhCity[] = [
     event: 'Kumbh 2027',
     when: '14 January to 20 April 2027',
     detail: 'Bathing at Har Ki Pauri, with Amrit Snan days in March and April.',
+    train: 'Haridwar Junction',
+    air: 'Jolly Grant Airport, Dehradun',
+    places: ['Har Ki Pauri', 'Mansa Devi temple', 'Chandi Devi temple'],
   },
   {
     name: 'Prayagraj',
@@ -21,6 +27,9 @@ export const CITIES: KumbhCity[] = [
     event: 'Magh Mela 2027',
     when: '15 January to 6 March 2027',
     detail: 'The yearly mela where the Ganga, Yamuna and Saraswati meet.',
+    train: 'Prayagraj Junction',
+    air: 'Prayagraj Airport',
+    places: ['Triveni Sangam', 'Bade Hanuman temple', 'Akshayavat'],
   },
   {
     name: 'Nashik',
@@ -28,6 +37,9 @@ export const CITIES: KumbhCity[] = [
     event: 'Simhastha Kumbh 2027',
     when: 'Amrit Snan in August and September 2027',
     detail: 'Main baths on 2 August, 31 August and 11 September, with Trimbakeshwar nearby.',
+    train: 'Nashik Road',
+    air: 'Nashik Airport, Ozar',
+    places: ['Ramkund', 'Panchavati', 'Trimbakeshwar temple'],
   },
   {
     name: 'Ujjain',
@@ -35,6 +47,9 @@ export const CITIES: KumbhCity[] = [
     event: 'Simhastha 2028',
     when: 'Spring 2028',
     detail: 'The Simhastha in the city of Mahakal. Ask us for dates as they are confirmed.',
+    train: 'Ujjain Junction',
+    air: 'Indore Airport',
+    places: ['Ram Ghat', 'Mahakaleshwar temple', 'Kal Bhairav temple'],
   },
 ];
 
@@ -60,3 +75,8 @@ export const HARIDWAR_BATHING_DAYS: BathingDay[] = [
 ];
 
 export const DESTINATIONS = [...CITIES.map((c) => c.name), 'More than one city', 'Not sure yet'];
+
+/** The first Haridwar bathing day that is not over, or undefined after the last one. */
+export function nextBathingDay(today: string): BathingDay | undefined {
+  return HARIDWAR_BATHING_DAYS.find((day) => day.date >= today);
+}

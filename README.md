@@ -24,4 +24,4 @@ WhatsApp opens on the visitor's device with the details typed in, and the visito
 
 ## Changing the content
 
-Cities and bathing dates are in `src/data/kumbh.ts`. Photos are in `src/assets/`.
+Cities, travel details and bathing dates are in `src/data/kumbh.ts`. Packing tips and common questions are in `src/components/PilgrimGuide.tsx`. Photos are in `src/assets/`.
