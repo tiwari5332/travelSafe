@@ -1,32 +1,27 @@
-# React + TypeScript + Vite
+# Gyan Kumbh Tourism & Hospitality
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Website for Kumbh tours to Haridwar, Prayagraj, Nashik and Ujjain. Built with React, TypeScript, Vite and Tailwind CSS.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm install
+npm run dev      # local site
+npm run build    # production build in dist/
+npm run lint
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Where enquiries go
+
+Copy `.env.example` to `.env.local` for local work, and set the same two values in Vercel for the live site. Redeploy after changing them.
+
+| Setting | What it does |
+| --- | --- |
+| `VITE_ENQUIRY_EMAIL` | Receives every enquiry by email, through [FormSubmit](https://formsubmit.co) |
+| `VITE_WHATSAPP_NUMBER` | Opens in WhatsApp with the enquiry filled in. Country code first, digits only. Defaults to the number in `src/lib/enquiry.ts` |
+
+FormSubmit emails an activation link the first time the form is used on a site. Enquiries are not delivered by email until someone clicks it.
+
+WhatsApp opens on the visitor's device with the details typed in, and the visitor presses send.
+
+## Changing the content
+
+Cities and bathing dates are in `src/data/kumbh.ts`. Photos are in `src/assets/`.
