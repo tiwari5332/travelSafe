@@ -1,6 +1,7 @@
 const EMAIL = (import.meta.env.VITE_ENQUIRY_EMAIL ?? '').trim();
-const WHATSAPP = (import.meta.env.VITE_WHATSAPP_NUMBER ?? '').replace(/\D/g, '');
+const WHATSAPP = (import.meta.env.VITE_WHATSAPP_NUMBER || '919169540599').replace(/\D/g, '');
 
+export const hasEmail = EMAIL !== '';
 export const hasWhatsApp = WHATSAPP !== '';
 
 export interface Enquiry {

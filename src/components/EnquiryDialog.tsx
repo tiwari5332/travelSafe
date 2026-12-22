@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import { MessageCircle, X } from 'lucide-react';
 import { DESTINATIONS } from '../data/kumbh';
-import { emailEnquiry, enquiryWhatsAppUrl, validateEnquiry } from '../lib/enquiry';
+import { emailEnquiry, hasEmail, enquiryWhatsAppUrl, validateEnquiry } from '../lib/enquiry';
 import type { Enquiry, EnquiryErrors } from '../lib/enquiry';
 
 interface EnquiryDialogProps {
@@ -114,13 +114,15 @@ export default function EnquiryDialog({ destination, onClose }: EnquiryDialogPro
           <p className="font-display text-2xl">
             {status === 'emailed'
               ? `Thank you, ${values.name.trim()}. We have your enquiry.`
-              : 'We could not email your enquiry.'}
+              : hasEmail || !whatsAppLink
+                ? 'We could not email your enquiry.'
+                : 'One more step: press send in WhatsApp.'}
           </p>
           <p className="mt-3">
             {whatsAppLink
               ? status === 'emailed'
                 ? 'Your details are also ready in WhatsApp. Press send there so we can reply in chat.'
-                : 'Your details are ready in WhatsApp. Press send there and they will reach us.'
+                : 'Your details are filled in there. They reach us once you press send.'
               : status === 'emailed'
                 ? 'We will get back to you on the phone number you gave.'
                 : 'Please try again in a little while. Your details are still filled in.'}
@@ -172,7 +174,9 @@ export default function EnquiryDialog({ destination, onClose }: EnquiryDialogPro
             </button>
             <p className="mt-3 text-base text-ink/75">
               {whatsAppLink
-                ? 'We receive this by email, and WhatsApp opens with the same details for you to send.'
+                ? hasEmail
+                  ? 'We receive this by email, and WhatsApp opens with the same details for you to send.'
+                  : 'WhatsApp opens with these details filled in. Press send there to reach us.'
                 : 'We receive this by email and use it only to answer your enquiry.'}
             </p>
           </div>

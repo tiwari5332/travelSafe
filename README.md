@@ -16,11 +16,11 @@ Copy `.env.example` to `.env.local` for local work, and set the same two values 
 | Setting | What it does |
 | --- | --- |
 | `VITE_ENQUIRY_EMAIL` | Receives every enquiry by email, through [FormSubmit](https://formsubmit.co) |
-| `VITE_WHATSAPP_NUMBER` | Opens in WhatsApp with the enquiry filled in. Country code first, digits only |
+| `VITE_WHATSAPP_NUMBER` | Opens in WhatsApp with the enquiry filled in. Country code first, digits only. Defaults to the number in `src/lib/enquiry.ts` |
 
 FormSubmit emails an activation link the first time the form is used on a site. Enquiries are not delivered by email until someone clicks it.
 
-WhatsApp opens on the visitor's device with the details typed in, and the visitor presses send. WhatsApp buttons stay hidden until a number is set.
+WhatsApp opens on the visitor's device with the details typed in, and the visitor presses send.
 
 ## Changing the content
 
