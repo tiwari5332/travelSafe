@@ -1,33 +1,29 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import { MessageCircle, X } from 'lucide-react';
+import { todayLocal } from '../lib/dates';
 import { DESTINATIONS } from '../data/kumbh';
 import { emailEnquiry, hasEmail, enquiryWhatsAppUrl, validateEnquiry } from '../lib/enquiry';
 import type { Enquiry, EnquiryErrors } from '../lib/enquiry';
 
 interface EnquiryDialogProps {
-  destination: string;
+  preset: Partial<Enquiry>;
   onClose: () => void;
 }
 
 type Status = 'editing' | 'sending' | 'emailed' | 'not-emailed';
 
-function todayLocal() {
-  const now = new Date();
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-}
-
-export default function EnquiryDialog({ destination, onClose }: EnquiryDialogProps) {
+export default function EnquiryDialog({ preset, onClose }: EnquiryDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [values, setValues] = useState<Enquiry>({
     name: '',
     phone: '',
     email: '',
-    destination,
+    destination: '',
     travelDate: '',
     travellers: '1',
     message: '',
+    ...preset,
   });
   const [errors, setErrors] = useState<EnquiryErrors>({});
   const [status, setStatus] = useState<Status>('editing');
@@ -93,7 +89,7 @@ export default function EnquiryDialog({ destination, onClose }: EnquiryDialogPro
       ref={dialogRef}
       onClose={onClose}
       aria-labelledby="enquiry-title"
-      className="m-auto max-h-[92dvh] w-[min(42rem,calc(100vw-1.5rem))] overflow-y-auto rounded-lg bg-white text-ink"
+      className="m-auto max-h-[92dvh] w-[min(42rem,calc(100vw-1.5rem))] overflow-y-auto rounded-3xl bg-white text-ink"
     >
       <div className="on-dark flex items-center justify-between gap-4 bg-sindoor py-4 pr-3 pl-6 text-white">
         <h2 id="enquiry-title" className="text-3xl">

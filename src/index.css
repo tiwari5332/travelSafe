@@ -59,7 +59,7 @@
   gap: 0.6rem;
   min-height: 3rem;
   padding: 0.6rem 1.4rem;
-  border-radius: 0.4rem;
+  border-radius: 999px;
   font-weight: 600;
   transition: background-color 150ms, color 150ms;
 }
@@ -69,7 +69,7 @@
   min-height: 3rem;
   padding: 0.6rem 0.8rem;
   border: 1.5px solid #a88f89;
-  border-radius: 0.4rem;
+  border-radius: 0.8rem;
   background: #fff;
   font-size: 1rem;
 
@@ -83,12 +83,28 @@ dialog::backdrop {
   background: rgb(42 15 10 / 0.7);
 }
 
+/* The sun behind the hero photo rises once when the page opens. */
+@keyframes sunrise {
+  from {
+    transform: translateY(30%);
+  }
+}
+
+.sunrise {
+  animation: sunrise 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
   * {
+    animation: none !important;
     transition: none !important;
   }
 }
